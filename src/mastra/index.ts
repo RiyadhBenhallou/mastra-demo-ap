@@ -8,15 +8,18 @@ import {
   Observability,
   SensitiveDataFilter,
 } from '@mastra/observability';
-import { agent } from './agents/agent';
-import { startScheduleTool, stopScheduleTool } from './tools/schedule-tools';
+import { weatherAgent } from './agents/agent';
+import { themeParkAgent } from './agents/theme-park-agent';
+import { weatherTool } from './tools/weather-tool';
+import { weatherWorkflow } from './workflows/weather-workflow';
 
 export const mastra = new Mastra({
   bundler: {
     externals: ['@duckdb/node-bindings'],
   },
-  agents: { agent },
-  tools: { startScheduleTool, stopScheduleTool },
+  agents: { weatherAgent, themeParkAgent },
+  workflows: { weatherWorkflow },
+  tools: { weatherTool },
   storage: new MastraCompositeStore({
     id: 'composite-storage',
     default: new LibSQLStore({
