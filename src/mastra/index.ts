@@ -12,6 +12,7 @@ import { weatherAgent } from './agents/agent';
 import { themeParkAgent } from './agents/theme-park-agent';
 import { weatherTool } from './tools/weather-tool';
 import { weatherWorkflow } from './workflows/weather-workflow';
+import { MastraEditor } from '@mastra/editor'
 
 export const mastra = new Mastra({
   bundler: {
@@ -31,6 +32,7 @@ export const mastra = new Mastra({
       observability: await new DuckDBStore().getStore('observability'),
     },
   }),
+  editor: new MastraEditor(),
   observability: new Observability({
     configs: {
       default: {

@@ -1,4 +1,5 @@
 import { Agent } from '@mastra/core/agent';
+import { Memory } from '@mastra/memory';
 
 export const themeParkAgent = new Agent({
   id: 'theme-park-agent',
@@ -15,4 +16,5 @@ Your job is to help users plan a fun, realistic, well-paced day at a theme park.
 
 If the user hasn't shared which park they're visiting or who is going, ask a few concise questions before building a detailed itinerary—or offer a quick sample plan they can customize.`,
   model: 'openrouter/openrouter/free',
+  memory: new Memory(),
 });
