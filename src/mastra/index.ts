@@ -9,9 +9,11 @@ import {
   SensitiveDataFilter,
 } from '@mastra/observability';
 import { weatherAgent } from './agents/agent';
+import { firecrawlAgent } from './agents/firecrawl-agent';
 import { themeParkAgent } from './agents/theme-park-agent';
 import { parkWaitTimesTool } from './tools/park-wait-times-tool';
 import { weatherTool } from './tools/weather-tool';
+import { firecrawlWorkflow } from './workflows/firecrawl-workflow';
 import { weatherWorkflow } from './workflows/weather-workflow';
 import { MastraEditor } from '@mastra/editor'
 
@@ -19,8 +21,8 @@ export const mastra = new Mastra({
   bundler: {
     externals: ['@duckdb/node-bindings'],
   },
-  agents: { weatherAgent, themeParkAgent },
-  workflows: { weatherWorkflow },
+  agents: { weatherAgent, themeParkAgent, firecrawlAgent },
+  workflows: { weatherWorkflow, firecrawlWorkflow },
   tools: { weatherTool, parkWaitTimesTool },
   storage: new MastraCompositeStore({
     id: 'composite-storage',
