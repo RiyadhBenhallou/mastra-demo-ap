@@ -1,5 +1,7 @@
 import { Agent } from '@mastra/core/agent';
+import { supabaseMcpClient } from '../mcp/supabase';
 import { weatherTool } from '../tools/weather-tool';
+import { Memory } from '@mastra/memory';
 
 export const weatherAgent = new Agent({
   id: 'weather-agent',
@@ -13,6 +15,10 @@ Your primary function is to help users get current weather details for specific 
 - Keep responses concise and informative
 
 Use the weatherTool to fetch current weather data.`,
-  model: 'openrouter/openrouter/free',
-  tools: { weatherTool },
+  model: 'groq/openai/gpt-oss-120b',
+  tools: async () => ({
+    weatherTool,
+    ...(await supabaseMcpClient.listTools()),
+  }),
+  memory: new Memory(),
 });

@@ -10,6 +10,7 @@ import {
 } from '@mastra/observability';
 import { weatherAgent } from './agents/agent';
 import { themeParkAgent } from './agents/theme-park-agent';
+import { parkWaitTimesTool } from './tools/park-wait-times-tool';
 import { weatherTool } from './tools/weather-tool';
 import { weatherWorkflow } from './workflows/weather-workflow';
 import { MastraEditor } from '@mastra/editor'
@@ -20,7 +21,7 @@ export const mastra = new Mastra({
   },
   agents: { weatherAgent, themeParkAgent },
   workflows: { weatherWorkflow },
-  tools: { weatherTool },
+  tools: { weatherTool, parkWaitTimesTool },
   storage: new MastraCompositeStore({
     id: 'composite-storage',
     default: new LibSQLStore({
