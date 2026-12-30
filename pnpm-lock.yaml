@@ -8,6 +8,9 @@ importers:
 
   .:
     dependencies:
+      '@mastra/auth':
+        specifier: ^1.2.2
+        version: 1.2.2
       '@mastra/core':
         specifier: 1.91.0
         version: 1.91.0(@bufbuild/protobuf@2.17.0)(@opentelemetry/api@1.10.0)(express@5.3.0)(zod@4.6.7)
@@ -649,6 +652,10 @@ packages:
     peerDependencies:
       '@mastra/core': '>=1.22.0-0 <2.0.0-0'
       zod: ^3.25.0 || ^4.0.0
+
+  '@mastra/auth@1.2.2':
+    resolution: {integrity: sha512-G2GvLU/NDrvnjG1OjX0489OAnc9P2PqjVLEEEkmeo6HvrBpGmSqIQoK6tmUk2zxh2ZzvJ0E1fNJdxifUt84wkQ==}
+    engines: {node: '>=22.13.0'}
 
   '@mastra/client-js@1.66.1':
     resolution: {integrity: sha512-ZymuyVPFhtLe7mFbQUrFrUrxrO1nNYaunMgydPOz+SRFaWX79UDEkzChY+tQNHKHKUy3PaIfrgbqhDPqF1H4cw==}
@@ -3505,6 +3512,10 @@ snapshots:
       '@mastra/core': 1.91.0(@bufbuild/protobuf@2.17.0)(@opentelemetry/api@1.10.0)(express@5.3.0)(zod@4.6.7)
       playwright-core: 1.66.1
       zod: 4.6.7
+
+  '@mastra/auth@1.2.2':
+    dependencies:
+      jose: 6.3.1
 
   '@mastra/client-js@1.66.1(@bufbuild/protobuf@2.17.0)(@opentelemetry/api@1.10.0)(express@5.3.0)(zod@4.6.7)':
     dependencies:

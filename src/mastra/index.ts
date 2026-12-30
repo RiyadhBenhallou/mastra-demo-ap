@@ -1,3 +1,4 @@
+import { MastraJwtAuth } from '@mastra/auth';
 import { Mastra } from '@mastra/core/mastra';
 import { LibSQLStore } from '@mastra/libsql';
 import { DuckDBStore } from '@mastra/duckdb';
@@ -38,6 +39,13 @@ export const mastra = new Mastra({
     },
   }),
   editor: new MastraEditor(),
+  server: {
+    auth: process.env.MASTRA_JWT_SECRET
+      ? new MastraJwtAuth({
+          secret: process.env.MASTRA_JWT_SECRET,
+        })
+      : undefined,
+  },
   observability: new Observability({
     configs: {
       default: {

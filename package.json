@@ -17,6 +17,7 @@
     "node": ">=22.13.0"
   },
   "dependencies": {
+    "@mastra/auth": "^1.2.2",
     "@mastra/core": "1.91.0",
     "@mastra/duckdb": "1.19.4",
     "@mastra/editor": "^0.18.2",
