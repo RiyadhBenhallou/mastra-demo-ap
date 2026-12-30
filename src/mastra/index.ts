@@ -40,6 +40,18 @@ export const mastra = new Mastra({
   }),
   editor: new MastraEditor(),
   server: {
+    cors: {
+      origin: ['http://localhost:3000', 'http://localhost:4111'],
+      credentials: true,
+      allowHeaders: [
+        'Content-Type',
+        'Authorization',
+        'A2A-Version',
+        'x-mastra-client-type',
+        'x-mastra-dev-playground',
+      ],
+      allowMethods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+    },
     auth: process.env.MASTRA_JWT_SECRET
       ? new MastraJwtAuth({
           secret: process.env.MASTRA_JWT_SECRET,
